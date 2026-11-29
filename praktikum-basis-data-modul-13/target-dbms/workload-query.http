@@ -1,0 +1,40 @@
+// pencarian salah ketik
+GET katalog_motomind/_search
+{
+  "query": {
+    "multi_match": {
+      "query": "",
+      "fields": ["nama_item^3", "nama_kategori^2", "spesifikasi.*"],
+      "fuzziness": "AUTO"
+    }
+  }
+}
+
+// filter kategori dan rentang harga
+GET katalog_motomind/_search
+{
+  "query": {
+    "bool": {
+      "must": { "multi_match": { "query": "matic", "fields": ["nama_item^3","nama_kategori^2","spesifikasi.*"], "fuzziness": "AUTO" } },
+      "filter": [
+        { "term": { "nama_kategori.keyword": "Servis Berkala" } },
+        { "range": { "harga": { "gte": 50000, "lte": 100000 } } }
+      ]
+    }
+  }
+}
+
+// highlight kata yang sesuai
+GET katalog_motomind/_search
+{
+  "query": { "multi_match": { "query": "matic", "fields": ["nama_item^3","nama_kategori^2","spesifikasi.*"], "fuzziness": "AUTO" } },
+  "highlight": { "fields": { "nama_item": {}, "nama_kategori": {}, "spesifikasi.*": {} }, "require_field_match": false }
+}
+
+// agregasi jumlah item per kategori
+GET katalog_motomind/_search
+{
+  "size": 0,
+  "aggs": { "per_kategori": { "terms": { "field": "nama_kategori.keyword" } } }
+}
+
