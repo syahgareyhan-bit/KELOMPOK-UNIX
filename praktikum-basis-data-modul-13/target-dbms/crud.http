@@ -1,0 +1,10 @@
+PUT katalog_motomind/_doc/999
+{
+  "id_katalog": 999,
+  "id_kategori": 999,
+  "nama_item": "Item Uji Praktikum",
+  "nama_kategori": "Servis Berkala",
+  "harga": 150000,
+  "spesifikasi": { "keterangan": "data uji" }
+}
+
