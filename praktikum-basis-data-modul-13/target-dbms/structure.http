@@ -1,0 +1,29 @@
+// Create Index
+  PUT katalog_motomind
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "id_katalog": { "type": "integer" },
+      "id_kategori": { "type": "integer" },
+      "nama_kategori": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "nama_item": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "harga": { "type": "scaled_float", "scaling_factor": 100 },
+      "spesifikasi": { "type": "object", "dynamic": true }
+    }
+  }
+}
+
+
+
+//Verifikasi
+  GET _cat/indices/katalog_motomind?v
