@@ -1,5 +1,6 @@
 // Create Index
-  PUT katalog_motomind
+
+PUT katalog_motomind
 {
   "settings": {
     "number_of_shards": 1,
@@ -26,4 +27,5 @@
 
 
 //Verifikasi
-  GET _cat/indices/katalog_motomind?v
+  
+GET _cat/indices/katalog_motomind?v
