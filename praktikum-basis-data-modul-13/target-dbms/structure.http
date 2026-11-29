@@ -1,4 +1,3 @@
-// Create Index
 
 PUT katalog_motomind
 {
@@ -24,8 +23,5 @@ PUT katalog_motomind
   }
 }
 
-
-
-//Verifikasi
   
 GET _cat/indices/katalog_motomind?v
