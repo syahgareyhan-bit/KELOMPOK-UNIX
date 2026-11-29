@@ -1,3 +1,4 @@
+// create
 PUT katalog_motomind/_doc/999
 {
   "id_katalog": 999,
@@ -8,3 +9,16 @@ PUT katalog_motomind/_doc/999
   "spesifikasi": { "keterangan": "data uji" }
 }
 
+// read
+GET katalog_motomind/_doc/999
+
+// update
+POST katalog_motomind/_update/999
+{
+  "doc": { "harga": 175000 }
+}
+ 
+
+// delete
+DELETE katalog_motomind/_doc/999
+ 
