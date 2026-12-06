@@ -16,4 +16,4 @@ GROUP BY
     p.id_pelanggan,
     p.nama_pelanggan
 ORDER BY total_layanan DESC
-LIMIT 20;
+LIMIT 20; 
